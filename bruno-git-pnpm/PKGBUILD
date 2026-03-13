@@ -1,9 +1,9 @@
 # Maintainer: schnow265 <schnow265 at schnow265 dot dev>
 
 pkgname=bruno-git-pnpm
-_pkgname=bruno
+_pkgname=bruno-pnpm
 pkgdesc="Opensource API Client for Exploring and Testing APIs"
-pkgver=2.14.1.r180.g2f5537c8d
+pkgver=3.0.0.r295.gb25b6f36b
 pkgrel=1
 arch=('x86_64')
 url="https://www.usebruno.com/"
@@ -30,11 +30,13 @@ pkgver() {
 source=(
     "$_pkgname::git+https://github.com/usebruno/bruno#branch=main"
     com.usebruno.app.Bruno.desktop
+    pnpm.patch
 )
 
 sha256sums=(
     'SKIP'
     '7bad0d66e67fdaaf99d1b7b32ba2f119b7d6dba12ecfdb398c39ee3c81bbe051'
+    'd2b588f662cb961c8a9358e0cfc2ae50dfca70b389e01bb6d08fbec0437d2e37'
 )
 
 _ensure_local_nvm() {
@@ -55,6 +57,7 @@ prepare() {
     nvm install
 
     export HUSKY=0
+    patch -p1 -i "$srcdir/pnpm.patch"
     pnpm install --cache "${srcdir}/npm-cache" --include dev
     pnpm install node-addon-api --save-dev --cache "${srcdir}/npm-cache"
 }
