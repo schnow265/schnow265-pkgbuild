@@ -1,6 +1,6 @@
 # Maintainer: schnow265 <schnow265 at schnow265 dot dev>
 
-pkgname=bruno-git-pnpm
+pkgname=bruno-pnpm-git
 _pkgname=bruno-pnpm
 pkgdesc="Opensource API Client for Exploring and Testing APIs"
 pkgver=3.0.0.r295.gb25b6f36b
