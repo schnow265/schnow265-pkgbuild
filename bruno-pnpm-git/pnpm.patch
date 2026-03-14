@@ -128,10 +128,10 @@ index e3c4f8049..e7ee5a418 100644
      "atob": "^2.1.2",
 diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml
 new file mode 100644
-index 000000000..369966f9f
+index 000000000..666c153c0
 --- /dev/null
 +++ b/pnpm-workspace.yaml
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,16 @@
 +packages:
 +  - packages/*
 +
@@ -144,7 +144,6 @@ index 000000000..369966f9f
 +  - core-js-pure
 +  - electron
 +  - esbuild
-+  - inotify
 +  - native-reg
 +  - protobufjs
 +  - tree-sitter

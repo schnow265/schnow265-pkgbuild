@@ -3,7 +3,7 @@
 pkgname=bruno-pnpm-git
 _pkgname=bruno-pnpm
 pkgdesc="Opensource API Client for Exploring and Testing APIs"
-pkgver=3.0.0.r295.gb25b6f36b
+pkgver=3.0.0.r304.g83ddfc33d
 pkgrel=1
 arch=('x86_64')
 url="https://www.usebruno.com/"
@@ -36,7 +36,7 @@ source=(
 sha256sums=(
     'SKIP'
     '7bad0d66e67fdaaf99d1b7b32ba2f119b7d6dba12ecfdb398c39ee3c81bbe051'
-    'd2b588f662cb961c8a9358e0cfc2ae50dfca70b389e01bb6d08fbec0437d2e37'
+    '5500ccfd0df7d2e4e724aff188369e3b398dcb3279a22991cbb2c278ab2b351c'
 )
 
 _ensure_local_nvm() {
@@ -48,6 +48,16 @@ _ensure_local_nvm() {
   #   specified in ./.nvrc is not (yet) installed in $NVM_DIR
   #   but nvm itself still gets loaded ok
   source /usr/share/nvm/init-nvm.sh || [[ $? != 1 ]]
+}
+
+_run_pnpm_task() {
+    local default_script="build"
+    local directory="$1"
+    local script="${2:-default_script}"
+
+    cd $directory
+    pnpm run $script
+    cd -
 }
 
 prepare() {
@@ -69,16 +79,16 @@ build() {
 
     cd "${_pkgname}"
 
-    pnpm run sandbox:bundle-libraries --workspace=packages/bruno-js
+    _run_pnpm_task "packages/bruno-js" "sandbox:bundle-libraries"
 
-    pnpm run build --workspace=packages/bruno-common
-    pnpm run build --workspace=packages/bruno-requests
-    pnpm run build --workspace=packages/bruno-converters
-    pnpm run build --workspace=packages/bruno-query
-    pnpm run build --workspace=packages/bruno-graphql-docs
-    pnpm run build --workspace=packages/bruno-schema-types
-    pnpm run build --workspace=packages/bruno-filestore
-    pnpm run build --workspace=packages/bruno-app
+    _run_pnpm_task "packages/bruno-common" 
+    _run_pnpm_task "packages/bruno-requests" 
+    _run_pnpm_task "packages/bruno-converters" 
+    _run_pnpm_task "packages/bruno-query" 
+    _run_pnpm_task "packages/bruno-graphql-docs" 
+    _run_pnpm_task "packages/bruno-schema-types" 
+    _run_pnpm_task "packages/bruno-filestore" 
+    _run_pnpm_task "packages/bruno-app" 
 
     rm -rf packages/bruno-electron/{out,web}
     mkdir -p packages/bruno-electron/web
