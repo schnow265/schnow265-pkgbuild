@@ -12,11 +12,9 @@ makedepends=('cmake' 'ninja' 'git')
 optdepends=('libpulse: PulseAudio support' 'libpipewire: PipeWire support')
 source=(
     "git+https://github.com/Audio-Solutions/pulse-visualizer.git"
-    'remove-updater.patch::https://github.com/Audio-Solutions/pulse-visualizer/pull/47.patch'
 )
 sha256sums=(
     'SKIP'
-    'f37b48632d1fd4302b749b75fe1ab6c9bbebc8eb3f1399319ef59d1a9c61d95b'
 )
 conflicts=("pulse-visualizer-bin")
 
@@ -28,7 +26,6 @@ pkgver() {
 
 prepare() {
     cd "${srcdir}/pulse-visualizer"
-    patch -p1 --verbose < "${srcdir}/remove-updater.patch"
 }
 
 build() {
